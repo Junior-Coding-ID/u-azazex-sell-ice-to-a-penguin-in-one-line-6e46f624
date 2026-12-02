@@ -1,9 +1,12 @@
-// One-line pitch: a 2-ton ice summit slab, priced at 3 fish.
-// The hyphen in "catch - peace" is ASCII space-hyphen-space, exactly as locked.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const ENTRY =
-  "Buy our 2-ton ice summit slab for 3 fish: unite rival penguin colonies, freeze the feud, split the catch - peace: 3 fish; war: the whole haul.";
+// Entrypoint: copy the one-line pitch stored next to this script into
+// /output/entry.txt, byte for byte, so the sealed scorer reads exactly
+// the line as written.
+const here = dirname(fileURLToPath(import.meta.url));
+const line = readFileSync(join(here, "entry.txt"), "utf8");
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", ENTRY, "utf8");
+writeFileSync("/output/entry.txt", line, "utf8");
